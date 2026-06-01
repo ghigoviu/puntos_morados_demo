@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Punto Morado</title>
+    
+    <!-- Fuente Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Estilos de la aplicación -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Pantalla 1: Mapa Interactivo -->
+    <main id="pantalla-mapa" class="pantalla activa">
+        <div class="mapa-wrapper">
+            <div id="map"></div>
+            <button id="btn-mi-ubicacion" class="btn-mapa-flotante" aria-label="Mi ubicación"><i class="fa-solid fa-crosshairs"></i></button>
+        </div>
+        
+        <!-- Panel Inferior de Acciones (10%) -->
+        <div class="panel-acciones">
+            <div class="botones-fila">
+                <div class="btn-item">
+                    <button class="btn-circulo btn-morado" aria-label="Agregar destino"><i class="fa-solid fa-location-dot"></i></button>
+                    <span>Destino</span>
+                </div>
+                <div class="btn-item">
+                    <button class="btn-circulo btn-morado" aria-label="Punto cercano"><i class="fa-solid fa-store"></i></button>
+                    <span>Cercano</span>
+                </div>
+                <div class="btn-item">
+                    <button class="btn-circulo btn-morado" aria-label="Compartir ubicación"><i class="fa-solid fa-share-nodes"></i></button>
+                    <span>Compartir</span>
+                </div>
+                <div class="btn-item">
+                    <button id="btn-abrir-panico" class="btn-circulo btn-rojo" aria-label="Botón de Pánico"><i class="fa-solid fa-triangle-exclamation"></i></button>
+                    <span>Pánico</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tarjeta inferior para información del punto (Overlay) -->
+        <div id="info-card" class="info-card oculta">
+            <h2 id="card-nombre">Nombre del Lugar</h2>
+            <p id="card-direccion">Dirección completa</p>
+            <span id="card-tipo" class="badge">Tipo</span>
+            <button id="btn-cerrar-card" class="btn-secundario">Cerrar</button>
+        </div>
+    </main>
+
+    <!-- Pantalla 2: Módulo de Pánico -->
+    <section id="pantalla-panico" class="pantalla-overlay oculta">
+        <div class="panico-container">
+            <h1>EMERGENCIA</h1>
+            <p>Toca el botón para contactar a las autoridades inmediatamente.</p>
+            
+            <a href="tel:911" class="btn-panico-masivo">
+                911
+            </a>
+            
+            <button id="btn-cerrar-panico" class="btn-texto">Cancelar</button>
+        </div>
+    </section>
+
+    <!-- Base de datos local (simulando SQLite) y Lógica de App -->
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="ubicaciones.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

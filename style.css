@@ -1,0 +1,305 @@
+:root {
+    /* Paleta de Colores (Alto contraste) */
+    --color-fondo: #F7F7F7;
+    --color-texto: #1A1A1A;
+    --color-texto-secundario: #4A4A4A;
+    --color-morado-acento: #6A1B9A; /* Morado de alta visibilidad */
+    --color-panico-bg: #1A1A1A; /* Fondo oscuro para contraste extremo */
+    --color-panico-btn: #E53935; /* Rojo alerta */
+    --color-blanco: #FFFFFF;
+    
+    /* Variables de Diseño */
+    --radio-borde: 12px;
+    --sombra: 0 4px 12px rgba(0,0,0,0.15);
+    --sombra-fuerte: 0 8px 24px rgba(0,0,0,0.3);
+    
+    /* Accesibilidad */
+    --min-touch-target: 48px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    overflow: hidden; /* Evitar scroll en el mapa completo */
+}
+
+/* --- Pantallas --- */
+.pantalla {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.pantalla.oculta {
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* --- Mapa --- */
+.mapa-wrapper {
+    flex: 1;
+    margin: 16px 16px 0 16px;
+    border-radius: var(--radio-borde);
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--sombra);
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+/* --- Panel Inferior --- */
+.panel-acciones {
+    height: 12vh; /* Reducido para ajustarse a ~10% con padding */
+    padding: 8px 16px;
+    background-color: var(--color-fondo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.botones-fila {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 400px;
+}
+
+.btn-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-item span {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--color-texto-secundario);
+    text-align: center;
+}
+
+.btn-circulo {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    color: var(--color-blanco);
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--sombra);
+    transition: transform 0.2s, box-shadow 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-circulo:active {
+    transform: scale(0.92);
+}
+
+.btn-morado {
+    background-color: var(--color-morado-acento);
+}
+
+.btn-rojo {
+    background-color: var(--color-panico-btn);
+}
+
+.btn-mapa-flotante {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-blanco);
+    color: var(--color-texto);
+    border: none;
+    box-shadow: var(--sombra-fuerte);
+    z-index: 1000;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.btn-mapa-flotante:active {
+    background-color: #EEE;
+}
+
+/* --- Componentes UI del Mapa --- */
+.info-card {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background: var(--color-blanco);
+    padding: 24px;
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra);
+    z-index: 1000;
+    transform: translateY(0);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-card.oculta {
+    transform: translateY(120%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.info-card h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.info-card p {
+    font-size: 0.9rem;
+    color: var(--color-texto-secundario);
+    line-height: 1.4;
+}
+
+.badge {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: var(--color-morado-acento);
+    color: var(--color-blanco);
+    padding: 6px 12px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.btn-secundario {
+    margin-top: 8px;
+    min-height: var(--min-touch-target);
+    background-color: transparent;
+    color: var(--color-texto-secundario);
+    border: 1px solid #CCC;
+    border-radius: var(--radio-borde);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-secundario:active {
+    background-color: #EEE;
+}
+
+/* (btn-flotante removido) */
+
+/* --- Módulo de Pánico --- */
+.pantalla-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--color-panico-bg);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease;
+}
+
+.pantalla-overlay.oculta {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.panico-container {
+    text-align: center;
+    color: var(--color-blanco);
+    padding: 20px;
+    max-width: 400px;
+}
+
+.panico-container h1 {
+    font-size: 2rem;
+    color: var(--color-panico-btn);
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+}
+
+.panico-container p {
+    font-size: 1.1rem;
+    margin-bottom: 48px;
+    opacity: 0.9;
+}
+
+.btn-panico-masivo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background-color: var(--color-panico-btn);
+    color: var(--color-blanco);
+    font-size: 4rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 0 30px rgba(229, 57, 53, 0.6);
+    margin-bottom: 48px;
+    transition: transform 0.1s, box-shadow 0.1s;
+    /* Evita seleccionar texto al presionar mucho tiempo */
+    user-select: none;
+}
+
+.btn-panico-masivo:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 15px rgba(229, 57, 53, 0.8);
+}
+
+.btn-texto {
+    background: none;
+    border: none;
+    color: #AAA;
+    font-size: 1.1rem;
+    min-height: var(--min-touch-target);
+    padding: 0 24px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.btn-texto:active {
+    color: var(--color-blanco);
+}
+
+/* Modificar estilos del marcador de Leaflet para usar el color morado */
+.custom-marker {
+    background-color: var(--color-morado-acento);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
